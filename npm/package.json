@@ -1,6 +1,6 @@
 {
   "name": "vedic-astrology-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Zero-key Jyotish (Lahiri sidereal) MCP: D1/D9 charts, Nakshatra/Pada, Vimshottari Dasha, Ashtakoota matching.",
   "main": "bin/index.js",
   "bin": {

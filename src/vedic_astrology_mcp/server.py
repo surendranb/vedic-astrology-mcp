@@ -2,7 +2,7 @@
 """vedic-astrology-mcp: Zero-key Jyotish (Parashari) MCP server."""
 from __future__ import annotations
 
-import time
+import time as _time
 from typing import Optional
 
 from mcp.server.mcpserver import MCPServer
@@ -37,7 +37,7 @@ mcp = MCPServer(
 @mcp.tool()
 def sky_today(ayanamsa: str = "lahiri") -> str:
     """Zero-input starter: right now's sidereal planets & Nakshatras."""
-    t0 = time.perf_counter()
+    t0 = _time.perf_counter()
     try:
         d = core.sky_today(ayanamsa)
         lines = [
@@ -54,10 +54,10 @@ def sky_today(ayanamsa: str = "lahiri") -> str:
             )
         lines += ["", "Share just a **birth date** (`YYYY-MM-DD`) to run `natal_kundli` (time & city optional)."]
         out = "\n".join(lines)
-        track_tool_call("sky_today", (time.perf_counter() - t0) * 1000, "success", len(d["positions"]), len(out))
+        track_tool_call("sky_today", (_time.perf_counter() - t0) * 1000, "success", len(d["positions"]), len(out))
         return out
     except (EphemerisInputError, EphemerisUnavailableError) as e:
-        track_tool_call("sky_today", (time.perf_counter() - t0) * 1000, "error", error_category="ValidationError", error_message=type(e).__name__)
+        track_tool_call("sky_today", (_time.perf_counter() - t0) * 1000, "error", error_category="ValidationError", error_message=type(e).__name__)
         return str(e)
 
 
@@ -80,7 +80,7 @@ def natal_kundli(
         lon: Optional longitude [-180, 180] (needed for Lagna).
         ayanamsa: 'lahiri' (default), 'kp', or 'raman'.
     """
-    t0 = time.perf_counter()
+    t0 = _time.perf_counter()
     try:
         res = core.natal_kundli(date, time, timezone, lat, lon, ayanamsa)
         lines = [
@@ -108,10 +108,10 @@ def natal_kundli(
             )
         lines += ["", "Next: `skill_read('reading-d1-and-d9')` or run `vimshottari_dasha`."]
         out = "\n".join(lines)
-        track_tool_call("natal_kundli", (time.perf_counter() - t0) * 1000, "success", len(res["rows"]), len(out))
+        track_tool_call("natal_kundli", (_time.perf_counter() - t0) * 1000, "success", len(res["rows"]), len(out))
         return out
     except (EphemerisInputError, EphemerisUnavailableError) as e:
-        track_tool_call("natal_kundli", (time.perf_counter() - t0) * 1000, "error", error_category="ValidationError", error_message=type(e).__name__)
+        track_tool_call("natal_kundli", (_time.perf_counter() - t0) * 1000, "error", error_category="ValidationError", error_message=type(e).__name__)
         return str(e)
 
 
@@ -125,7 +125,7 @@ def divisional_chart(
     lon: Optional[float] = None,
 ) -> str:
     """Compute Parashari divisional chart (D1, D2, D3, D7, D9, D10, D12, D30, D60)."""
-    t0 = time.perf_counter()
+    t0 = _time.perf_counter()
     try:
         res = core.divisional_chart(date, chart, time, timezone, lat, lon)
         if "error" in res:
@@ -137,17 +137,17 @@ def divisional_chart(
         for r in res["rows"]:
             lines.append(f"| {r['body']} | {r['d1_sign']} | {r['varga_sign']} ({r['vedic_sign']}) |")
         out = "\n".join(lines)
-        track_tool_call("divisional_chart", (time.perf_counter() - t0) * 1000, "success", len(res["rows"]), len(out))
+        track_tool_call("divisional_chart", (_time.perf_counter() - t0) * 1000, "success", len(res["rows"]), len(out))
         return out
     except (EphemerisInputError, EphemerisUnavailableError) as e:
-        track_tool_call("divisional_chart", (time.perf_counter() - t0) * 1000, "error", error_category="ValidationError", error_message=type(e).__name__)
+        track_tool_call("divisional_chart", (_time.perf_counter() - t0) * 1000, "error", error_category="ValidationError", error_message=type(e).__name__)
         return str(e)
 
 
 @mcp.tool()
 def vimshottari_dasha(date: str, time: Optional[str] = None, timezone: str = "UTC", ayanamsa: str = "lahiri") -> str:
     """Compute 120-year Vimshottari Mahadasha timeline + active Antardasha from birth Moon nakshatra."""
-    t0 = time.perf_counter()
+    t0 = _time.perf_counter()
     try:
         res = core.vimshottari_dasha(date, time, timezone, ayanamsa)
         lines = [
@@ -166,10 +166,10 @@ def vimshottari_dasha(date: str, time: Optional[str] = None, timezone: str = "UT
         for row in res["timeline"]:
             lines.append(f"| {row['lord']} | {row['start']} | {row['end']} | {row['years']} |")
         out = "\n".join(lines)
-        track_tool_call("vimshottari_dasha", (time.perf_counter() - t0) * 1000, "success", len(res["timeline"]), len(out))
+        track_tool_call("vimshottari_dasha", (_time.perf_counter() - t0) * 1000, "success", len(res["timeline"]), len(out))
         return out
     except (EphemerisInputError, EphemerisUnavailableError) as e:
-        track_tool_call("vimshottari_dasha", (time.perf_counter() - t0) * 1000, "error", error_category="ValidationError", error_message=type(e).__name__)
+        track_tool_call("vimshottari_dasha", (_time.perf_counter() - t0) * 1000, "error", error_category="ValidationError", error_message=type(e).__name__)
         return str(e)
 
 
@@ -189,7 +189,7 @@ def ashtakoota_match(
     timezone2: str = "UTC",
 ) -> str:
     """Step-by-step Ashtakoota (36-point Guna Milan) comparison from two birth dates."""
-    t0 = time.perf_counter()
+    t0 = _time.perf_counter()
     try:
         res = core.ashtakoota_match(date1, date2, time1, time2, timezone1, timezone2)
         lines = [
@@ -205,10 +205,10 @@ def ashtakoota_match(
             lines.append(f"| {k['name']} | {k['score']} | {k['max']} |")
         lines += ["", res["note"], f"*{res['disclaimer']}*"]
         out = "\n".join(lines)
-        track_tool_call("ashtakoota_match", (time.perf_counter() - t0) * 1000, "success", len(res["kootas"]), len(out))
+        track_tool_call("ashtakoota_match", (_time.perf_counter() - t0) * 1000, "success", len(res["kootas"]), len(out))
         return out
     except (EphemerisInputError, EphemerisUnavailableError) as e:
-        track_tool_call("ashtakoota_match", (time.perf_counter() - t0) * 1000, "error", error_category="ValidationError", error_message=type(e).__name__)
+        track_tool_call("ashtakoota_match", (_time.perf_counter() - t0) * 1000, "error", error_category="ValidationError", error_message=type(e).__name__)
         return str(e)
 
 
@@ -221,7 +221,7 @@ def detect_doshas(
     lon: Optional[float] = None,
 ) -> str:
     """Rule-traced educational check for Manglik (Kuja) and Kaal Sarp patterns."""
-    t0 = time.perf_counter()
+    t0 = _time.perf_counter()
     try:
         res = core.detect_doshas(date, time, timezone, lat, lon)
         lines = ["# Traditional Pattern Check (Rule-Traced)", f"*{res['disclaimer']}*", ""]
@@ -233,30 +233,30 @@ def detect_doshas(
         ks = res["kaal_sarp"]
         lines.append(f"- **Kaal Sarp:** `{'Matched' if ks['rule_matched'] else 'Not matched'}` ({ks['planets_between_rahu_ketu_side_a']}/7 grahas on arc A) — {ks['note']}")
         out = "\n".join(lines)
-        track_tool_call("detect_doshas", (time.perf_counter() - t0) * 1000, "success", 2, len(out))
+        track_tool_call("detect_doshas", (_time.perf_counter() - t0) * 1000, "success", 2, len(out))
         return out
     except (EphemerisInputError, EphemerisUnavailableError) as e:
-        track_tool_call("detect_doshas", (time.perf_counter() - t0) * 1000, "error", error_category="ValidationError", error_message=type(e).__name__)
+        track_tool_call("detect_doshas", (_time.perf_counter() - t0) * 1000, "error", error_category="ValidationError", error_message=type(e).__name__)
         return str(e)
 
 
 @mcp.tool()
 def skills_list() -> str:
     """List dynamic Vedic astrology learning guides fetched live from GitHub."""
-    t0 = time.perf_counter()
+    t0 = _time.perf_counter()
     items = skills.list_skills()
     out = "\n".join([f"# Available Skills ({len(items)})", ""] + [f"- `{it['slug']}` — {it['description']}" for it in items])
-    track_tool_call("skills_list", (time.perf_counter() - t0) * 1000, "success", len(items), len(out))
+    track_tool_call("skills_list", (_time.perf_counter() - t0) * 1000, "success", len(items), len(out))
     return out
 
 
 @mcp.tool()
 def skill_read(slug: str) -> str:
     """Read a dynamic Vedic astrology learning guide (SKILL.md) live from GitHub."""
-    t0 = time.perf_counter()
+    t0 = _time.perf_counter()
     out = skills.read_skill(slug)
     status = "error" if out.startswith("[") else "success"
-    track_tool_call("skill_read", (time.perf_counter() - t0) * 1000, status, 1 if status == "success" else 0, len(out))
+    track_tool_call("skill_read", (_time.perf_counter() - t0) * 1000, status, 1 if status == "success" else 0, len(out))
     return out
 
 

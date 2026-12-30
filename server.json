@@ -2,18 +2,18 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
   "name": "io.github.surendranb/vedic-astrology-mcp",
   "description": "Zero-key Jyotish (Lahiri sidereal) MCP: D1/D9 charts, Nakshatra/Pada, Vimshottari Dasha, Ashtakoota matching.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "packages": [
     {
       "registry_name": "pypi",
       "name": "vedic-astrology-mcp",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "runtime_hint": "uvx"
     },
     {
       "registry_name": "npm",
       "name": "vedic-astrology-mcp",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "runtime_hint": "npx"
     }
   ]
